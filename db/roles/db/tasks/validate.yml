@@ -22,12 +22,12 @@
     executable: /bin/bash
   register: _ports
   changed_when: false
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 - name: Print port check result
   ansible.builtin.debug:
     var: _ports.stdout
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 - name: Check patroni service status (if installed)
   ansible.builtin.shell: |
@@ -38,12 +38,12 @@
     executable: /bin/bash
   register: _patroni_status
   changed_when: false
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 - name: Print patroni service status
   ansible.builtin.debug:
     var: _patroni_status.stdout
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 # -----------------------------
 # Patroni REST Health (로컬)
@@ -56,12 +56,12 @@
     executable: /bin/bash
   register: _patroni_health
   changed_when: false
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 - name: Print Patroni health response
   ansible.builtin.debug:
     var: _patroni_health.stdout
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 # -----------------------------
 # PostgreSQL 연결 테스트(로컬)
@@ -75,10 +75,10 @@
     executable: /bin/bash
   register: _pg_ready
   changed_when: false
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
 - name: Print pg_isready
   ansible.builtin.debug:
     var: _pg_ready.stdout
-  when: "'db' in group_names"
+  when: "'db_cluster' in group_names"
 
